@@ -41,7 +41,7 @@ function showHome() {
     review_answers()
 <span># Ready for exam day.</span></pre>
     </div>
-  </section>${topicCards()}`;
+  </section>${topicCards()}${progressSummary()}`;
 }
 
 function quizFrame(content) {
@@ -108,14 +108,17 @@ function finishQuiz() {
     quiz.answers[index] === answer ? [] : [{ prompt, picked: options[quiz.answers[index]], correct: options[answer], explanation }]);
   const total = questions.length;
   const score = total - misses.length;
+  const persisted = saveAttempt(quiz.subject.id, score, total);
   quizFrame(`
     <h2 class="quiz-question" tabindex="-1">Quiz complete</h2>
     <p class="score">${score} / ${total}</p>
     <p class="intro">${Math.round(score / total * 100)}% correct</p>
+    <p class="save-note" role="status">${persisted ? "Score saved in this browser." : STORAGE_WARNING}</p>
     ${misses.length ? `<h3>Review missed questions</h3><ol class="review-list">${misses.map(({ prompt, picked, correct, explanation }) =>
       `<li><strong>${escapeText(prompt)}</strong><p>Your answer: ${escapeText(picked)}<br>Correct answer: ${escapeText(correct)}</p><p>${escapeText(explanation)}</p></li>`).join("")}</ol>`
       : `<p>You answered every question correctly.</p>`}
     <div class="actions"><button class="button" type="button" id="restart">Retake quiz</button>
+      <a class="button light" href="#progress">View progress</a>
       <a class="button light" href="#topics">Choose another topic</a></div>`);
   view.querySelector("#restart").addEventListener("click", () => startQuiz(quiz.subject, true));
   view.querySelector("h2").focus();
@@ -130,14 +133,16 @@ function route(moveFocus = false) {
   const hash = location.hash.slice(1);
   if (hash === "content" && view.hasChildNodes()) return;
   const subject = SUBJECTS.find(({ id }) => hash === `quiz/${id}`);
-  const active = subject || hash === "topics" ? "topics" : "home";
+  const active = subject || hash === "topics" ? "topics" : hash === "progress" ? "progress" : "home";
   for (const link of document.querySelectorAll("[data-route]")) {
     if (link.dataset.route === active) link.setAttribute("aria-current", subject ? "location" : "page");
     else link.removeAttribute("aria-current");
   }
-  breadcrumb.textContent = subject?.name ?? (active === "topics" ? "Practice topics" : "Dashboard");
+  const pageNames = { home: "Dashboard", topics: "Practice topics", progress: "My progress" };
+  breadcrumb.textContent = subject?.name ?? pageNames[active];
   if (subject) startQuiz(subject);
   else if (active === "topics") view.innerHTML = topicCards("h1");
+  else if (active === "progress") showProgress();
   else showHome();
   if (moveFocus) {
     const heading = view.querySelector("h1, h2");
