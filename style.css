@@ -125,3 +125,36 @@ progress::-moz-progress-bar { background: #9a4864; }
   .cards { grid-template-columns: 1fr; gap: 10px; }
   .section-head { align-items: flex-start; flex-direction: column; gap: 5px; }
 }
+
+.progress-summary { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 14px; margin-top: 18px; padding: 16px 20px; background: #f3e7ed; border: 1px solid #e8d6e0; border-radius: 13px; }
+.summary-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #dfc3d1; color: var(--maroon); font-weight: 800; }
+.progress-summary h2 { margin: 0; font-size: 1rem; }
+.progress-summary p, .storage-note { margin: 2px 0 0; color: var(--muted); font-size: .86rem; }
+.progress-cards h2 { margin: 14px 0 4px; font-size: 1.04rem; }
+.metrics { display: grid; gap: 8px; margin: 11px 0; }
+.metrics div { display: flex; justify-content: space-between; gap: 4px; font-size: .86rem; }
+.metrics dt { color: var(--muted); }
+.metrics dd { font-weight: 700; margin: 0; text-align: right; }
+.attempts { margin-top: 18px; }
+.attempts h2 { font: 600 1.7rem/1.15 Georgia, serif; margin: 0; }
+.attempt-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.attempt-list li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.attempt-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.attempt-list li > span { white-space: nowrap; font-weight: 750; color: var(--maroon); }
+.attempt-list time { display: block; color: var(--muted); font-size: .8rem; }
+.save-note { color: var(--muted); font-size: .88rem; }
+@media (max-width: 570px) {
+  .progress-summary { grid-template-columns: auto minmax(0,1fr); padding: 13px; }
+  .progress-summary .button { grid-column: 1 / -1; justify-self: stretch; }
+}
+
+.chart-icon {
+  display: inline-block;
+  width: 15px;
+  height: 13px;
+  background:
+    linear-gradient(currentColor, currentColor) left bottom / 3px 5px,
+    linear-gradient(currentColor, currentColor) center bottom / 3px 9px,
+    linear-gradient(currentColor, currentColor) right bottom / 3px 13px;
+  background-repeat: no-repeat;
+}

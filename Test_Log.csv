@@ -1,0 +1,14 @@
+ID,Version,Test,Expected,Actual,Result,Browser
+B01,Baseline,Open dashboard,Three topic links and no tracker,3 topic links and no tracker,PASS,Chromium 158.0.8127.0
+B02,Baseline,Complete Python quiz,"12/12, no stored attempts or script errors","12 / 12, localStorage length 0, 0 script errors",PASS,Chromium 158.0.8127.0
+T01,Tracker,Open progress on a clean origin,Empty state and topic link,"0 completed attempts, empty history, and Browse practice topics link",PASS,Chromium 158.0.8127.0
+T02,Tracker,Complete Python quiz with two wrong answers,"10/12, explanations, and two review entries","10 / 12, feedback checked after all 12 questions, and two review entries",PASS,Chromium 158.0.8127.0
+T03,Tracker,Reload progress after first completed quiz,Exactly one dated 10/12 attempt persists,"One dated Intro to Programming attempt, 10/12 · 83% after reload",PASS,Chromium 158.0.8127.0
+T04,Tracker,Retake Python quiz with a lower score,"Two attempts, best 10/12 and latest 8/12","Attempts 2, best 10/12 · 83%, latest 8/12 · 67%",PASS,Chromium 158.0.8127.0
+T05,Tracker,Finish Networking and Discrete quizzes,Separate scores and newest-first history,"Networking 11/12, Discrete 9/12, four history items with Discrete first",PASS,Chromium 158.0.8127.0
+T06,Tracker,Leave after checking one answer,No partial attempt recorded,History still has four attempts,PASS,Chromium 158.0.8127.0
+T07,Tracker,Answer by touch and open tracker at 390px,Correct feedback and no horizontal overflow,"Correct feedback, progress reachable, layout width 390px",PASS,Chromium 158.0.8127.0
+T08,Tracker,"Use Space, Tab, and Enter after focusing answer",Answer checks and focus advances,"Focus moved to feedback, then question 2 heading",PASS,Chromium 158.0.8127.0
+T09,Tracker,Inject malformed localStorage and complete a quiz,"Warning, usable quiz, then valid replacement history",Warning displayed; replacement 12/12 attempt persisted after reload,PASS,Chromium 158.0.8127.0
+T10,Tracker,Force a localStorage write failure,"Score and warning visible, history lasts until reload",12/12 visible in same-page history; 0 attempts after reload,PASS,Chromium 158.0.8127.0
+T11,Tracker,Open invalid hash and check browser errors,"Dashboard fallback, no uncaught errors",Dashboard rendered under /hub/; 0 uncaught script errors,PASS,Chromium 158.0.8127.0
