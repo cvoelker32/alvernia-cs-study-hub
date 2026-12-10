@@ -104,8 +104,8 @@ function showQuestion(moveFocus = false) {
 
 function finishQuiz() {
   const { questions } = quiz.subject;
-  const misses = questions.flatMap(([prompt, options, answer, explanation], index) =>
-    quiz.answers[index] === answer ? [] : [{ prompt, picked: options[quiz.answers[index]], correct: options[answer], explanation }]);
+  const misses = questions.flatMap(([prompt, options, answer, explanation, code], index) =>
+    quiz.answers[index] === answer ? [] : [{ prompt, picked: options[quiz.answers[index]], correct: options[answer], explanation, code }]);
   const total = questions.length;
   const score = total - misses.length;
   const persisted = saveAttempt(quiz.subject.id, score, total);
@@ -114,8 +114,10 @@ function finishQuiz() {
     <p class="score">${score} / ${total}</p>
     <p class="intro">${Math.round(score / total * 100)}% correct</p>
     <p class="save-note" role="status">${persisted ? "Score saved in this browser." : STORAGE_WARNING}</p>
-    ${misses.length ? `<h3>Review missed questions</h3><ol class="review-list">${misses.map(({ prompt, picked, correct, explanation }) =>
-      `<li><strong>${escapeText(prompt)}</strong><p>Your answer: ${escapeText(picked)}<br>Correct answer: ${escapeText(correct)}</p><p>${escapeText(explanation)}</p></li>`).join("")}</ol>`
+    ${misses.length ? `<h3>Review missed questions</h3><ol class="review-list">${misses.map(({ prompt, picked, correct, explanation, code }) =>
+      `<li><strong>${escapeText(prompt)}</strong>
+        ${code ? `<pre class="code-sample"><code>${escapeText(code)}</code></pre>` : ""}
+        <p>Your answer: ${escapeText(picked)}<br>Correct answer: ${escapeText(correct)}</p><p>${escapeText(explanation)}</p></li>`).join("")}</ol>`
       : `<p>You answered every question correctly.</p>`}
     <div class="actions"><button class="button" type="button" id="restart">Retake quiz</button>
       <a class="button light" href="#progress">View progress</a>
