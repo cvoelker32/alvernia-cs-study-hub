@@ -1,57 +1,45 @@
 # Alvernia CS Study Hub
 
-**Student:** Chase Voelker · **Major:** Computer Science · **Course:** AI 101
+**Chase Voelker · Computer Science · Alvernia University AI 101**
 
-## Audience and need
+- [Live website](https://cvoelker32.github.io/alvernia-cs-study-hub/)
+- [GitHub repository](https://github.com/cvoelker32/alvernia-cs-study-hub)
+- [Live test log](TEST_LOG.md) · [Screenshots and evidence](EVIDENCE.md) · [AI disclosure and exact prompts](AI_USE.md)
 
-First-year computer science students at Alvernia University need a quick way to see which introductory concepts they understand before an exam. The Study Hub gives them low-stakes, subject-specific questions and immediate explanations they can use to correct mistakes during short study sessions.
+## Audience and purpose
 
-## Run locally
+First-year Alvernia computer science students need a quick way to check what they understand before an exam. The Study Hub gives them short practice quizzes, explains each answer, and helps them decide what to review next.
 
-Open `index.html` in a modern browser to try the quiz. For a consistent browser origin, serve the folder via HTTP. From the project root, run `python -m http.server 8000` and visit `http://localhost:8000`. No API, account, build step, or runtime dependencies are required.
+## Features
 
-## Baseline features
+- Three 12-question quizzes in Python 3 programming, networking, and discrete mathematics.
+- Immediate feedback and explanations, a final score, and a missed-question review that includes any code needed to understand the question.
+- Retakes and a local progress tracker with attempt count, best and latest scores by subject, and the 12 most recent attempts.
+- A responsive layout with touch and keyboard controls.
 
-- Three 12-question quizzes covering Python 3 programming, networking, and discrete mathematics.
-- Immediate explanations, a score, a missed-question review, and a retake button.
-- Responsive layouts, native keyboard-operable controls, and relative assets for GitHub Pages.
+## Try it
 
-The questions are introductory practice and use a fixed order. Reloading or leaving a quiz clears in-progress answers.
+1. Open the [live website](https://cvoelker32.github.io/alvernia-cs-study-hub/) and select a practice topic.
+2. Select an answer, then click **Check answer**. Read the explanation before advancing.
+3. Click **See results** after question 12 to save one attempt. Click **Retake quiz** to try again or **My progress** to review saved scores.
 
-## Progress tracker
+To run locally, extract the ZIP and open the root `index.html`, or run `python -m http.server 8000` in the project folder and visit `http://localhost:8000`. The entry files `index.html`, `style.css`, and `app.js` are at the repository root. The question bank and progress helper remain in `assets/`. Keep the folder structure intact. The site requires no account, API key, build step, or paid service.
 
-Click **See results** after question 12 to save one attempt. **My progress** shows attempt count and best and latest scores for each subject, plus the most recent 12 attempts. The dashboard shows how many topics you have practiced. Scores stay in this browser using `localStorage`. There is no login or data transmission.
+## Limitations
 
-The tracker is browser- and origin-specific. A score from localhost will not appear on GitHub Pages. Clearing site data removes saved scores. If browser storage rejects a save, you can still finish the quiz and see the score during the current page session. The app replaces an unreadable history when the next quiz successfully saves. The question bank is introductory and does not match a specific instructor's exam. Simultaneous saves from different tabs are not synchronized.
+Questions appear in a fixed order and are general introductory practice. Leaving or reloading an unfinished quiz clears its in-progress answers. Scores are stored in this browser and site address using `localStorage`. Clearing browser data removes them, and they do not sync between devices. When a write is blocked, scores remain available until reload. A successful save replaces an unreadable history. Simultaneous writes from different tabs are not synchronized.
 
-## GitHub and publishing
+## Revision history and verification
 
-- [Baseline commit on main](https://github.com/cvoelker32/alvernia-cs-study-hub/commit/5276d67f3fb251000104569bbefbe6a7b368e604)
-- [Progress tracker issue](https://github.com/cvoelker32/alvernia-cs-study-hub/issues/1)
-- [Tracker feature branch](https://github.com/cvoelker32/alvernia-cs-study-hub/tree/feature/progress-tracker)
+- [Baseline prototype commit](https://github.com/cvoelker32/alvernia-cs-study-hub/commit/5276d67f3fb251000104569bbefbe6a7b368e604)
+- [Tracker issue with acceptance criteria](https://github.com/cvoelker32/alvernia-cs-study-hub/issues/1) and [pull request](https://github.com/cvoelker32/alvernia-cs-study-hub/pull/2)
+- [Original test log](Test_Log.csv), [live test log](TEST_LOG.md), [before-and-after evidence](EVIDENCE.md), and [five-minute demo script](Demo_Script.md)
 
-To publish a review copy on GitHub Pages, open the repository, select **Settings → Pages**, choose **Deploy from a branch**, and select **feature/progress-tracker** and **/(root)**. Save and use the URL displayed when deployment finishes. This lets someone preview the tracker while the pull request is open. After merging, change the source to **main** and **/(root)** for the final site. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+The live test suite runs against the GitHub Pages URL. Install Python 3.10+ and run `python -m pip install playwright`, then `python -m playwright install chromium`. Run `python tests/live_midterm_checks.py after /path/to/test-screenshots` to rerun the live checks and save fresh screenshots outside the committed evidence folder. The `before` mode records the original defect on the pre-fix deployment and is not expected to pass once the fix is live.
 
-## Evidence and reproducible testing
-
-- [Test log](Test_Log.csv) with expected and observed results from Chromium.
-- [Before dashboard](evidence/01-before-dashboard.png), [after dashboard](evidence/02-after-dashboard.png), and [after progress](evidence/03-after-progress.png). The after screenshots contain attempts earned by the browser test suite.
-- [Five-minute demonstration script](Demo_Script.md) and [AI use note](AI_Use_Note.md).
-
-Browser testing requires Python 3.10+ and Playwright as development tools. Install with `python -m pip install playwright` and `python -m playwright install chromium`. To test the final site, run `python tests/browser_check.py`. This writes a tracker-only log and refreshes the two after screenshots. To run both versions and regenerate all evidence, check out or extract the baseline to a separate folder and run `python tests/browser_check.py --baseline ../baseline`. Use `--browser /path/to/chromium` if using system Chromium. The local loopback server uses a subdirectory URL to exercise the same asset layout as a GitHub Pages project site.
-
-## Study references
+## Sources
 
 - Python Software Foundation, [More Control Flow Tools](https://docs.python.org/3/tutorial/controlflow.html) and [Built-in Functions](https://docs.python.org/3/library/functions.html).
-- RFC Editor, [TCP (RFC 9293)](https://www.rfc-editor.org/rfc/rfc9293.html), [DHCP (RFC 2131)](https://www.rfc-editor.org/rfc/rfc2131.html), and [HTTP semantics and HTTPS URIs (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uris).
+- RFC Editor, [TCP (RFC 9293)](https://www.rfc-editor.org/rfc/rfc9293.html), [DHCP (RFC 2131)](https://www.rfc-editor.org/rfc/rfc2131.html), and [HTTPS URIs (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html#name-https-uris).
 - Oscar Levin, [Discrete Mathematics: An Open Introduction](https://discrete.openmathbooks.org/dmoi4.html).
-
-## Midterm rubric review
-
-| Area | Points available | Evidence |
-| --- | ---: | --- |
-| Audience and scope | 15 | First-year Alvernia CS students, short exam-prep sessions, and three clearly defined subjects. |
-| Working prototype | 25 | Tested baseline and feature branch, 36 questions, explanations, scores, and local tracking. |
-| Issue and review process | 20 | GitHub issue with acceptance criteria, separate feature branch, draft pull request, and browser screenshots. |
-| Testing and evaluation | 20 | Reproducible Chromium tests with observations, including corrupt storage and a forced write failure. |
-| Explanation and AI disclosure | 20 | README, five-minute script, and AI use note documenting prompts, authorship, and verification. |
+- GitHub Docs, [Configuring a publishing source for your GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).

@@ -2,7 +2,7 @@
 
 **Chase Voelker · Alvernia CS Study Hub · AI 101 midterm**
 
-**Set up before presenting.** Open the site and keep the repository issue, draft pull request, test log, and both dashboard screenshots in separate tabs. For the presentation, use a fresh browser profile or private window. Prepare one completed programming attempt in a second tab if time is tight. Use your own quiz result during the live demo and identify any saved example scores as practice or test data.
+**Set up before presenting.** Open the site and keep the repository issue, pull request, test log, and both dashboard screenshots in separate tabs. For the presentation, use a fresh browser profile or private window. Prepare one completed programming attempt in a second tab if time is tight. Use your own quiz result during the live demo and identify any saved example scores as practice or test data.
 
 ## 0:00–0:40 · Introduce the audience
 
@@ -18,7 +18,7 @@ Switch to the tab with a completed quiz, or use the saved browser-test screensho
 
 ## 2:50–3:40 · Walk through the GitHub review
 
-Open the baseline screenshot, then the updated dashboard screenshot. Show the GitHub issue and highlight persistence, retakes, and failure handling in its acceptance criteria. Open the draft pull request and show its base and feature branch. “The baseline stays on main for comparison. The tracker is on its own branch so the code, screenshots, and tests can be reviewed together.”
+Open the baseline screenshot, then the updated dashboard screenshot. Show the GitHub issue and highlight persistence, retakes, and failure handling in its acceptance criteria. Open the pull request and show its base and feature branch. “The baseline commit is linked in the README. The tracker was developed on its own branch so the code, screenshots, and tests could be reviewed together.”
 
 ## 3:40–4:30 · Explain the testing
 
